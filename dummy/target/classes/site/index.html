@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QA Testing Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-box" id="loginPage">
+
+        <h1>Welcome Back!</h1>
+        <p>Login to your account</p>
+
+        <input type="text"
+               id="username"
+               placeholder="Enter Username">
+
+        <input type="password"
+               id="password"
+               placeholder="Enter Password">
+
+        <button id="loginBtn" onclick="login()">
+            Login
+        </button>
+
+        <p id="errorMsg"></p>
+
+        <small>Username: testuser</small>
+        <br>
+        <small>Password: Pass123</small>
+
+    </div>
+
+
+    <!-- DASHBOARD PAGE -->
+    <div class="dashboard" id="dashboard"
+         style="display:none">
+
+        <h1>Admin Dashboard</h1>
+
+        <h3 id="welcomeMessage"></h3>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Sales</h3>
+
+                <!-- INTENTIONAL BUG -->
+                <h2 id="sales">₹1,2500</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Orders</h3>
+                <h2 id="orders">150</h2>
+            </div>
+
+            <div class="card">
+                <h3>Customers</h3>
+                <h2 id="customers">85</h2>
+            </div>
+
+        </div>
+
+        <button id="logoutBtn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function login() {
+
+            let user =
+                document.getElementById("username").value;
+
+            let pass =
+                document.getElementById("password").value;
+
+            if (user === "testuser" && pass === "Pass123") {
+
+                document.getElementById("loginPage")
+                    .style.display = "none";
+
+                document.getElementById("dashboard")
+                    .style.display = "block";
+
+                document.getElementById("welcomeMessage")
+                    .innerText = "Welcome, " + user;
+
+            } else {
+
+                document.getElementById("errorMsg")
+                    .innerText =
+                    "Invalid username or password";
+
+            }
+        }
+
+
+        function logout() {
+
+            document.getElementById("dashboard")
+                .style.display = "none";
+
+            document.getElementById("loginPage")
+                .style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+</html>
